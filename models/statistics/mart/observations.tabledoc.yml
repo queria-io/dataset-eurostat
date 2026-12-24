@@ -1,0 +1,50 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 値
+description: |-
+  統計の値です。1 行が 1 系列の 1 期です。単位や内訳は系列ごとに違うので、dataset_code と series_key で series と結合し、系列を 1 つに絞って読みます。
+
+  よく使う系列（末尾の DE を国コードに替えて使います）:
+
+  - 名目 GDP（百万ユーロ）: nama_10_gdp の A.CP_MEUR.B1GQ.DE
+  - 1 人あたり GDP（購買力標準）: nama_10_pc の A.CP_PPS_EU27_2020_HAB.B1GQ.DE
+  - 人口（1 月 1 日）: demo_pjan の A.NR.TOTAL.T.DE
+  - 消費者物価の前年同月比（%）: prc_hicp_minr の M.RCH_A.TOTAL.DE
+  - 失業率（季節調整済み、月次、%）: une_rt_m の M.SA.TOTAL.PC_ACT.T.DE
+  - 最低賃金（月額、ユーロ）: earn_mw_cur の S.EUR.DE
+  - 政府債務の対 GDP 比（%）: gov_10dd_edpt1 の A.PC_GDP.S13.GD.DE
+
+  読むときの注意:
+
+  - 英国・米国・日本など、EU・EFTA・EU の加盟候補国以外の国は収録していません。Eurostat が商用の再利用を認めていないためです。EU・ユーロ圏の合計は、そのときの加盟国の範囲ごとに別のコードです（EU27_2020、EA21 など）
+  - 値の無い期は行がありません
+  - 四半期の GDP（namq_10_gdp）は季節調整済みの主な支出項目だけ、月次の消費者物価（prc_hicp_minr）は費目の大分類と主な特別集計だけです
+primary_key: [dataset_code, series_key, time_period]
+sources: [database]
+columns:
+  - name: dataset_code
+    title: 統計コード
+    description: datasets の dataset_code と同じ
+    dimension: categorical
+  - name: series_key
+    title: 系列キー
+    description: series の series_key と同じ
+  - name: geo_code
+    title: 国・地域コード
+    description: series の geo_code と同じ
+    dimension: categorical
+  - name: time_period
+    title: 時期
+    description: 年は 2025、半年は 2026-S1、四半期は 2026-Q3、月は 2026-11 の形
+  - name: year
+    title: 年
+    description: time_period の年
+  - name: value
+    title: 値
+    description: Eurostat が公表した値。単位は系列の unit（通貨は currency）のコードで決まる
+  - name: flag
+    title: 注記
+    description: Eurostat が値に付けた記号。b は系列の断絶、e は推計、p は暫定、u は信頼性が低い、d は定義が違う、n は有意でない。bu のように重なることがある。注記が無ければ空
+    dimension: categorical
+  - name: source_url
+    title: 出典 URL
+    description: Eurostat のデータブラウザーの、この統計のページ

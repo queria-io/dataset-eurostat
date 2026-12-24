@@ -1,0 +1,30 @@
+name: "eurostat"
+version: "1.0.0"
+
+profile: "eurostat"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+  # 商用で再利用できる範囲だけを収録する。Eurostat の著作権の案内は、EU・EFTA・EU の加盟候補国
+  # 以外の国のデータを商用の再利用から除いている（https://ec.europa.eu/eurostat/help/copyright-notice）。
+  # 国のコードは Eurostat のもの（ギリシャは EL）。FX はフランス本土
+  reusable_countries: >-
+    BE|BG|CZ|DK|DE|EE|IE|EL|ES|FR|FX|HR|IT|CY|LV|LT|LU|HU|MT|NL|AT|PL|PT|RO|SI|SK|FI|SE|IS|LI|NO|CH|AL|BA|GE|MD|ME|MK|RS|TR|UA
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  eurostat:
+    +database: eurostat
+    +materialized: table
+    statistics:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
