@@ -13,6 +13,16 @@ description: |-
   - 最低賃金（月額、ユーロ）: earn_mw_cur の S.EUR.DE
   - 政府債務の対 GDP 比（%）: gov_10dd_edpt1 の A.PC_GDP.S13.GD.DE
 
+  地域別の統計は、geo_code が地域の区分 NUTS のコードです（DE は国、DE1 は NUTS 1、DE11 は NUTS 2、DE111 は NUTS 3）:
+
+  - 人口の増減・出生・死亡（NUTS 3）: demo_r_gind3
+  - 人口密度（NUTS 3）: demo_r_d3dens
+  - 就業者数（産業別、NUTS 3）: nama_10r_3empers
+  - 平均寿命（性別・年齢別、NUTS 2）: demo_r_mlifexp
+  - 学歴別の人口（NUTS 2）: edat_lfse_04
+
+  hlth_ehis で始まる統計は欧州健康調査（EHIS）の飲酒・喫煙・運動・食事・体格などです。2008・2014・2019 年だけの調査で、国別の割合を学歴・所得などの内訳で持ちます。
+
   読むときの注意:
 
   - 英国・米国・日本など、EU・EFTA・EU の加盟候補国以外の国は収録していません。Eurostat が商用の再利用を認めていないためです。EU・ユーロ圏の合計は、そのときの加盟国の範囲ごとに別のコードです（EU27_2020、EA21 など）

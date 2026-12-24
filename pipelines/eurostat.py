@@ -25,6 +25,22 @@ HICP_ITEMS = "+".join(
 # 四半期の GDP は季節調整済みの主な支出項目（GDP・消費・政府消費・投資・輸出・輸入）に絞る
 GDP_ITEMS = "B1GQ+P3+P31_S14_S15+P3_S13+P51G+P5G+P6+P7"
 
+# 欧州健康調査（EHIS）の生活習慣の統計。末尾の文字は内訳で、e は学歴、i は所得、u は都市化の度合い、
+# b は出生国、c は国籍、d は障害の程度、m は体格指数
+HEALTH_SURVEY = [
+    f"hlth_ehis_{table}"
+    for table in (
+        "al1b al1c al1e al1i al1u al2e al2i al2u al3e al3i al3u "  # 飲酒
+        "bm1b bm1c bm1d bm1e bm1i bm1u "  # 体格指数（BMI）
+        "de1 de10 de2 de3 de4 de5 de6 de7 de8 de9 "  # 2008 年の調査（BMI・喫煙・飲酒・果物と野菜・運動）
+        "fv1b fv1c fv1d fv1e fv1i fv1m fv1u fv3b fv3c fv3d fv3e fv3i fv3m fv3u fv5e fv7e fv7i fv7m "  # 果物・野菜・清涼飲料水の摂取
+        "ic1e ic1u "  # 家族などの介護
+        "pe1e pe1i pe1u pe2e pe2i pe2m pe2u pe3e pe3i pe3u pe6e pe9b pe9c pe9d pe9e pe9i pe9u "  # 運動
+        "sk1b sk1c sk1e sk1i sk1u sk2e sk2i sk3e sk3i sk3u sk4e sk4u sk5e sk6e "  # 喫煙
+        "ss1b ss1c ss1d ss1e ss1u "  # 周囲からの支え
+    ).split()
+]
+
 # 統計コード → 取得する系列のキー（次元の並びは統計ごとに決まっている）。all は全系列、
 # リストは分けて取得するキー。
 # Eurostat 以外が出典の統計（ECB の為替と金利、欧州環境機関の温室効果ガスなど）は入れない。
@@ -35,6 +51,10 @@ DATASETS = {
     "demo_find": "all",
     "demo_mlexpec": "all",
     "demo_r_pjanaggr3": "all",
+    "demo_r_gind3": "all",
+    "demo_r_d3dens": "all",
+    "demo_r_find3": "all",
+    "demo_r_mlifexp": "all",
     # 国民経済計算
     "nama_10_gdp": "all",
     "nama_10_pc": "all",
@@ -42,6 +62,7 @@ DATASETS = {
     "nama_10r_2gdp": "all",
     "nama_10r_3gdp": "all",
     "nama_10r_2hhinc": "all",
+    "nama_10r_3empers": "all",
     # 物価・住宅価格
     "prc_hicp_minr": [f"M.RCH_A.{HICP_ITEMS}.", f"M.I25.{HICP_ITEMS}."],
     "prc_hicp_ainr": "all",
@@ -64,7 +85,10 @@ DATASETS = {
     "ilc_di12": "all",
     "ilc_peps01n": "all",
     "edat_lfse_03": "all",
+    "edat_lfse_04": "all",
+    "trng_lfse_04": "all",
     "hlth_sha11_hf": "all",
+    **dict.fromkeys(HEALTH_SURVEY, "all"),
     "crim_off_cat": "all",
     # 研究開発・情報通信
     "rd_e_gerdtot": "all",
