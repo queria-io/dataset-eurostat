@@ -1,0 +1,24 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 系列の一覧
+description: |-
+  統計の中の系列です。1 行が 1 系列で、統計の次元（単位・性別・年齢・国など）のコードの組み合わせが 1 つ決まったものです。name を見て系列を選び、dataset_code と series_key で observations と結合して値を読みます。
+primary_key: [dataset_code, series_key]
+sources: [database]
+columns:
+  - name: dataset_code
+    title: 統計コード
+    description: datasets の dataset_code と同じ
+    dimension: categorical
+  - name: series_key
+    title: 系列キー
+    description: 次元のコードを次元の順に「.」でつないだもの（A.CP_MEUR.B1GQ.DE など）
+  - name: name
+    title: 系列名（英語）
+    description: 次元のコードの名前を次元の順に「|」でつないだもの
+  - name: geo_code
+    title: 国・地域コード
+    description: Eurostat の国コード（ISO の 2 文字とほぼ同じ。ギリシャは EL）か、国の中の地域の NUTS コード。EU27_2020・EA21 などは合計。名前は codes の dimension が geo の行にある
+    dimension: categorical
+  - name: dimensions
+    title: 次元のコード
+    description: 次元の ID とコードの MAP。dimensions['unit'] のように取り出す

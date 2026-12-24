@@ -1,0 +1,25 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 次元のコードの名前
+description: |-
+  統計ごとの次元のコードと、その名前です。1 行が 1 統計の 1 次元の 1 コードです。収録した値に出てくるコードだけを持ちます。
+primary_key: [dataset_code, dimension, code]
+sources: [database]
+columns:
+  - name: dataset_code
+    title: 統計コード
+    description: datasets の dataset_code と同じ
+    dimension: categorical
+  - name: position
+    title: 次元の順番
+    description: series_key の中の何番目か
+  - name: dimension
+    title: 次元の ID
+    dimension: categorical
+  - name: dimension_name
+    title: 次元の名前（英語）
+    dimension: categorical
+  - name: code
+    title: コード
+  - name: name
+    title: コードの名前（英語）
+    dimension: categorical

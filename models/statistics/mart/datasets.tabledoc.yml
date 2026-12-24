@@ -1,0 +1,24 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 収録した統計の一覧
+description: |-
+  収録している Eurostat の統計です。1 行が 1 統計です。まずここで dataset_code を選び、series で系列を、observations で値を引きます。
+primary_key: [dataset_code]
+sources: [database]
+columns:
+  - name: dataset_code
+    title: 統計コード
+    description: Eurostat のデータベースのコード（nama_10_gdp など）
+  - name: title
+    title: 題名（英語）
+    dimension: categorical
+  - name: last_updated_on
+    title: 最終更新日
+    description: Eurostat がこの統計の値を最後に更新した日
+  - name: dimensions
+    title: 次元の一覧
+    description: 系列を分ける次元の ID。並びは series_key のコードの並びと同じ
+  - name: series_count
+    title: 系列の数
+  - name: source_url
+    title: 出典 URL
+    description: Eurostat のデータブラウザーの、この統計のページ
