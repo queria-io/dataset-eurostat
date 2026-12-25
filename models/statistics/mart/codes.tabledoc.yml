@@ -1,25 +1,46 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 次元のコードの名前
-description: |-
-  統計ごとの次元のコードと、その名前です。1 行が 1 統計の 1 次元の 1 コードです。収録した値に出てくるコードだけを持ちます。
+title:
+  ja: 次元のコードの名前
+  en: Names of dimension codes
+description:
+  ja: |-
+    統計ごとの次元のコードと、その名前です。1 行が 1 統計の 1 次元の 1 コードです。収録した値に出てくるコードだけを持ちます。
+  en: |-
+    Dimension codes of each dataset and their names. One row is one code of one dimension of one dataset. Only codes that appear in the included values are listed.
 primary_key: [dataset_code, dimension, code]
 sources: [database]
 columns:
   - name: dataset_code
-    title: 統計コード
-    description: datasets の dataset_code と同じ
+    title:
+      ja: 統計コード
+      en: Dataset code
+    description:
+      ja: datasets の dataset_code と同じ
+      en: Same as dataset_code in datasets
     dimension: categorical
   - name: position
-    title: 次元の順番
-    description: series_key の中の何番目か
+    title:
+      ja: 次元の順番
+      en: Dimension position
+    description:
+      ja: series_key の中の何番目か
+      en: Position of the dimension within series_key
   - name: dimension
-    title: 次元の ID
+    title:
+      ja: 次元の ID
+      en: Dimension ID
     dimension: categorical
   - name: dimension_name
-    title: 次元の名前（英語）
+    title:
+      ja: 次元の名前（英語）
+      en: Dimension name (English)
     dimension: categorical
   - name: code
-    title: コード
+    title:
+      ja: コード
+      en: Code
   - name: name
-    title: コードの名前（英語）
+    title:
+      ja: コードの名前（英語）
+      en: Code name (English)
     dimension: categorical
