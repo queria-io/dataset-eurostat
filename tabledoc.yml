@@ -28,6 +28,7 @@ topics:
   - エネルギー価格
   - NUTS
 language: ja
+spatial_coverage: [EU, IS, LI, "NO", CH, AL, BA, GE, MD, ME, MK, RS, TR, UA]
 
 licenses:
   - id: eurostat-reuse
