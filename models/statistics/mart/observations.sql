@@ -4,6 +4,7 @@ select
     o.dataset_code,
     o.series_key,
     s.geo_code,
+    s.iso2_code,
     o.time_period,
     o.year,
     o.value,

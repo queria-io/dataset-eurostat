@@ -42,6 +42,11 @@ columns:
     title: 国・地域コード
     description: series の geo_code と同じ
     dimension: categorical
+  - name: iso2_code
+    title: 国コード（2 文字）
+    description: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+    dimension: categorical
+    entity: country
   - name: time_period
     title: 時期
     description: 年は 2025、半年は 2026-S1、四半期は 2026-Q3、月は 2026-11 の形
