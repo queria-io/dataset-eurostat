@@ -23,7 +23,7 @@ labels as (
     group by e.dataset_code, e.series_key
 )
 
-select s.dataset_code, s.series_key, l.name, s.geo_code, s.dimensions
+select s.dataset_code, s.series_key, l.name, s.geo_code, s.iso2_code, s.dimensions
 from {{ ref('stg_series') }} s
 join labels l using (dataset_code, series_key)
 order by s.dataset_code, s.series_key

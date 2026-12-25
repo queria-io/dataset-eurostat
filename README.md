@@ -35,3 +35,5 @@ SELECT series_key, name
 FROM eurostat.statistics.series
 WHERE dataset_code = 'une_rt_m' AND geo_code = 'DE';
 ```
+
+`iso2_code` は、国の行だけに ISO 3166-1 の 2 文字コードが入る列です。ほかのデータセットと国で結合するときに使います。`geo_code` との違いは、ギリシャが `EL` ではなく `GR` になることです。

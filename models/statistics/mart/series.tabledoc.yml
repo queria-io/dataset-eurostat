@@ -19,6 +19,11 @@ columns:
     title: 国・地域コード
     description: Eurostat の国コード（ISO の 2 文字とほぼ同じ。ギリシャは EL）か、国の中の地域の NUTS コード。EU27_2020・EA21 などは合計。名前は codes の dimension が geo の行にある
     dimension: categorical
+  - name: iso2_code
+    title: 国コード（2 文字）
+    description: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+    dimension: categorical
+    entity: country
   - name: dimensions
     title: 次元のコード
     description: 次元の ID とコードの MAP。dimensions['unit'] のように取り出す
