@@ -7,7 +7,8 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from shared import sdmx
+import sdmx_client as sdmx
+
 from shared.fetch import fetch
 
 logger = logging.getLogger("pipelines")
