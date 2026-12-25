@@ -1,29 +1,58 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 系列の一覧
-description: |-
-  統計の中の系列です。1 行が 1 系列で、統計の次元（単位・性別・年齢・国など）のコードの組み合わせが 1 つ決まったものです。name を見て系列を選び、dataset_code と series_key で observations と結合して値を読みます。
+title:
+  ja: 系列の一覧
+  en: List of series
+description:
+  ja: |-
+    統計の中の系列です。1 行が 1 系列で、統計の次元（単位・性別・年齢・国など）のコードの組み合わせが 1 つ決まったものです。name を見て系列を選び、dataset_code と series_key で observations と結合して値を読みます。
+  en: |-
+    The series within each dataset. One row is one series, which is one fixed combination of codes of the dimensions of the dataset (unit, sex, age, country, and so on). Choose a series by looking at name, then join with observations on dataset_code and series_key to read the values.
 primary_key: [dataset_code, series_key]
 sources: [database]
 columns:
   - name: dataset_code
-    title: 統計コード
-    description: datasets の dataset_code と同じ
+    title:
+      ja: 統計コード
+      en: Dataset code
+    description:
+      ja: datasets の dataset_code と同じ
+      en: Same as dataset_code in datasets
     dimension: categorical
   - name: series_key
-    title: 系列キー
-    description: 次元のコードを次元の順に「.」でつないだもの（A.CP_MEUR.B1GQ.DE など）
+    title:
+      ja: 系列キー
+      en: Series key
+    description:
+      ja: 次元のコードを次元の順に「.」でつないだもの（A.CP_MEUR.B1GQ.DE など）
+      en: Dimension codes joined with "." in dimension order (such as A.CP_MEUR.B1GQ.DE)
   - name: name
-    title: 系列名（英語）
-    description: 次元のコードの名前を次元の順に「|」でつないだもの
+    title:
+      ja: 系列名（英語）
+      en: Series name (English)
+    description:
+      ja: 次元のコードの名前を次元の順に「|」でつないだもの
+      en: Names of the dimension codes joined with "|" in dimension order
   - name: geo_code
-    title: 国・地域コード
-    description: Eurostat の国コード（ISO の 2 文字とほぼ同じ。ギリシャは EL）か、国の中の地域の NUTS コード。EU27_2020・EA21 などは合計。名前は codes の dimension が geo の行にある
+    title:
+      ja: 国・地域コード
+      en: Country or region code
+    description:
+      ja: Eurostat の国コード（ISO の 2 文字とほぼ同じ。ギリシャは EL）か、国の中の地域の NUTS コード。EU27_2020・EA21 などは合計。名前は codes の dimension が geo の行にある
+      en: Eurostat country code (almost the same as the ISO two-letter code; Greece is EL) or the NUTS code of a region within a country. EU27_2020, EA21, and so on are aggregates. Names are in the rows of codes where dimension is geo
     dimension: categorical
   - name: iso2_code
-    title: 国コード（2 文字）
-    description: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+    title:
+      ja: 国コード（2 文字）
+      en: Country code (2 letters)
+    description:
+      ja: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+      en: ISO 3166-1 alpha-2 two-letter code. Greece is GR. Empty for aggregates such as the EU and the euro area, for metropolitan France (FX), and for rows of regions within a country
     dimension: categorical
     entity: country
   - name: dimensions
-    title: 次元のコード
-    description: 次元の ID とコードの MAP。dimensions['unit'] のように取り出す
+    title:
+      ja: 次元のコード
+      en: Dimension codes
+    description:
+      ja: 次元の ID とコードの MAP。dimensions['unit'] のように取り出す
+      en: MAP of dimension IDs and codes. Extract a value as in dimensions['unit']

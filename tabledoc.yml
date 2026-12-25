@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: eurostat
-title: Eurostat 欧州統計
-description: |-
-  EU の統計局 Eurostat の統計から、よく使われる 131 統計を収録したデータセットです。人口、GDP、消費者物価、住宅価格、失業率、賃金、財政、貧困、教育、保健、生活習慣（飲酒・喫煙・運動・食事・体格）、エネルギー、観光、農業などを、国別・地域別に持ちます。対象は EU 加盟国、EFTA 加盟国（アイスランド・リヒテンシュタイン・ノルウェー・スイス）、EU の加盟候補国と、EU・ユーロ圏などの合計です。
+title:
+  ja: Eurostat 欧州統計
+  en: Eurostat European statistics
+description:
+  ja: |-
+    EU の統計局 Eurostat の統計から、よく使われる 131 統計を収録したデータセットです。人口、GDP、消費者物価、住宅価格、失業率、賃金、財政、貧困、教育、保健、生活習慣（飲酒・喫煙・運動・食事・体格）、エネルギー、観光、農業などを、国別・地域別に持ちます。対象は EU 加盟国、EFTA 加盟国（アイスランド・リヒテンシュタイン・ノルウェー・スイス）、EU の加盟候補国と、EU・ユーロ圏などの合計です。
 
-  出典は Eurostat です。Queria が統計ごとに違う形をそろえ、収録する国と系列を絞っています。加工した結果に Eurostat は責任を負いません。
+    出典は Eurostat です。Queria が統計ごとに違う形をそろえ、収録する国と系列を絞っています。加工した結果に Eurostat は責任を負いません。
+  en: |-
+    This dataset contains 131 commonly used datasets from the statistics of Eurostat, the statistical office of the European Union. It holds population, GDP, consumer prices, house prices, unemployment rates, wages, government finance, poverty, education, health, lifestyle (alcohol consumption, smoking, physical activity, diet, and body weight), energy, tourism, agriculture, and more, by country and by region. It covers the EU member states, the EFTA countries (Iceland, Liechtenstein, Norway, and Switzerland), the EU candidate countries, and aggregates such as the EU and the euro area.
+
+    The source is Eurostat. Queria harmonizes the formats, which differ from one Eurostat dataset to another, and narrows down the countries and series that are included. Eurostat is not responsible for the processed results.
 topics:
   - Eurostat
   - 欧州統計
@@ -50,4 +57,6 @@ contributors:
 update_frequency: weekly
 schemas:
   - name: statistics
-    title: 統計
+    title:
+      ja: 統計
+      en: Statistics

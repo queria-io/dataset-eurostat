@@ -1,24 +1,49 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 収録した統計の一覧
-description: |-
-  収録している Eurostat の統計です。1 行が 1 統計です。まずここで dataset_code を選び、series で系列を、observations で値を引きます。
+title:
+  ja: 収録した統計の一覧
+  en: List of included datasets
+description:
+  ja: |-
+    収録している Eurostat の統計です。1 行が 1 統計です。まずここで dataset_code を選び、series で系列を、observations で値を引きます。
+  en: |-
+    The Eurostat datasets that are included. One row is one dataset. First choose a dataset_code here, then look up series in series and values in observations.
 primary_key: [dataset_code]
 sources: [database]
 columns:
   - name: dataset_code
-    title: 統計コード
-    description: Eurostat のデータベースのコード（nama_10_gdp など）
+    title:
+      ja: 統計コード
+      en: Dataset code
+    description:
+      ja: Eurostat のデータベースのコード（nama_10_gdp など）
+      en: Code in the Eurostat database (such as nama_10_gdp)
   - name: title
-    title: 題名（英語）
+    title:
+      ja: 題名（英語）
+      en: Title (English)
     dimension: categorical
   - name: last_updated_on
-    title: 最終更新日
-    description: Eurostat がこの統計の値を最後に更新した日
+    title:
+      ja: 最終更新日
+      en: Last update date
+    description:
+      ja: Eurostat がこの統計の値を最後に更新した日
+      en: Date on which Eurostat last updated the values of this dataset
   - name: dimensions
-    title: 次元の一覧
-    description: 系列を分ける次元の ID。並びは series_key のコードの並びと同じ
+    title:
+      ja: 次元の一覧
+      en: List of dimensions
+    description:
+      ja: 系列を分ける次元の ID。並びは series_key のコードの並びと同じ
+      en: IDs of the dimensions that distinguish the series. The order is the same as the order of codes in series_key
   - name: series_count
-    title: 系列の数
+    title:
+      ja: 系列の数
+      en: Number of series
   - name: source_url
-    title: 出典 URL
-    description: Eurostat のデータブラウザーの、この統計のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: Eurostat のデータブラウザーの、この統計のページ
+      en: Page of this dataset in the Eurostat Data Browser

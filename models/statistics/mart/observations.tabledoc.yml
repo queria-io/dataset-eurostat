@@ -1,65 +1,132 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 値
-description: |-
-  統計の値です。1 行が 1 系列の 1 期です。単位や内訳は系列ごとに違うので、dataset_code と series_key で series と結合し、系列を 1 つに絞って読みます。
+title:
+  ja: 値
+  en: Values
+description:
+  ja: |-
+    統計の値です。1 行が 1 系列の 1 期です。単位や内訳は系列ごとに違うので、dataset_code と series_key で series と結合し、系列を 1 つに絞って読みます。
 
-  よく使う系列（末尾の DE を国コードに替えて使います）:
+    よく使う系列（末尾の DE を国コードに替えて使います）:
 
-  - 名目 GDP（百万ユーロ）: nama_10_gdp の A.CP_MEUR.B1GQ.DE
-  - 1 人あたり GDP（購買力標準）: nama_10_pc の A.CP_PPS_EU27_2020_HAB.B1GQ.DE
-  - 人口（1 月 1 日）: demo_pjan の A.NR.TOTAL.T.DE
-  - 消費者物価の前年同月比（%）: prc_hicp_minr の M.RCH_A.TOTAL.DE
-  - 失業率（季節調整済み、月次、%）: une_rt_m の M.SA.TOTAL.PC_ACT.T.DE
-  - 最低賃金（月額、ユーロ）: earn_mw_cur の S.EUR.DE
-  - 政府債務の対 GDP 比（%）: gov_10dd_edpt1 の A.PC_GDP.S13.GD.DE
+    - 名目 GDP（百万ユーロ）: nama_10_gdp の A.CP_MEUR.B1GQ.DE
+    - 1 人あたり GDP（購買力標準）: nama_10_pc の A.CP_PPS_EU27_2020_HAB.B1GQ.DE
+    - 人口（1 月 1 日）: demo_pjan の A.NR.TOTAL.T.DE
+    - 消費者物価の前年同月比（%）: prc_hicp_minr の M.RCH_A.TOTAL.DE
+    - 失業率（季節調整済み、月次、%）: une_rt_m の M.SA.TOTAL.PC_ACT.T.DE
+    - 最低賃金（月額、ユーロ）: earn_mw_cur の S.EUR.DE
+    - 政府債務の対 GDP 比（%）: gov_10dd_edpt1 の A.PC_GDP.S13.GD.DE
 
-  地域別の統計は、geo_code が地域の区分 NUTS のコードです（DE は国、DE1 は NUTS 1、DE11 は NUTS 2、DE111 は NUTS 3）:
+    地域別の統計は、geo_code が地域の区分 NUTS のコードです（DE は国、DE1 は NUTS 1、DE11 は NUTS 2、DE111 は NUTS 3）:
 
-  - 人口の増減・出生・死亡（NUTS 3）: demo_r_gind3
-  - 人口密度（NUTS 3）: demo_r_d3dens
-  - 就業者数（産業別、NUTS 3）: nama_10r_3empers
-  - 平均寿命（性別・年齢別、NUTS 2）: demo_r_mlifexp
-  - 学歴別の人口（NUTS 2）: edat_lfse_04
+    - 人口の増減・出生・死亡（NUTS 3）: demo_r_gind3
+    - 人口密度（NUTS 3）: demo_r_d3dens
+    - 就業者数（産業別、NUTS 3）: nama_10r_3empers
+    - 平均寿命（性別・年齢別、NUTS 2）: demo_r_mlifexp
+    - 学歴別の人口（NUTS 2）: edat_lfse_04
 
-  hlth_ehis で始まる統計は欧州健康調査（EHIS）の飲酒・喫煙・運動・食事・体格などです。2008・2014・2019 年だけの調査で、国別の割合を学歴・所得などの内訳で持ちます。
+    hlth_ehis で始まる統計は欧州健康調査（EHIS）の飲酒・喫煙・運動・食事・体格などです。2008・2014・2019 年だけの調査で、国別の割合を学歴・所得などの内訳で持ちます。
 
-  読むときの注意:
+    読むときの注意:
 
-  - 英国・米国・日本など、EU・EFTA・EU の加盟候補国以外の国は収録していません。Eurostat が商用の再利用を認めていないためです。EU・ユーロ圏の合計は、そのときの加盟国の範囲ごとに別のコードです（EU27_2020、EA21 など）
-  - 値の無い期は行がありません
-  - 四半期の GDP（namq_10_gdp）は季節調整済みの主な支出項目だけ、月次の消費者物価（prc_hicp_minr）は費目の大分類と主な特別集計だけです
+    - 英国・米国・日本など、EU・EFTA・EU の加盟候補国以外の国は収録していません。Eurostat が商用の再利用を認めていないためです。EU・ユーロ圏の合計は、そのときの加盟国の範囲ごとに別のコードです（EU27_2020、EA21 など）
+    - 値の無い期は行がありません
+    - 四半期の GDP（namq_10_gdp）は季節調整済みの主な支出項目だけ、月次の消費者物価（prc_hicp_minr）は費目の大分類と主な特別集計だけです
+  en: |-
+    Values of the statistics. One row is one period of one series. Units and breakdowns differ from series to series, so join with series on dataset_code and series_key and narrow down to one series before reading.
+
+    Commonly used series (replace the trailing DE with another country code):
+
+    - Nominal GDP (million euro): A.CP_MEUR.B1GQ.DE in nama_10_gdp
+    - GDP per capita (purchasing power standard): A.CP_PPS_EU27_2020_HAB.B1GQ.DE in nama_10_pc
+    - Population on 1 January: A.NR.TOTAL.T.DE in demo_pjan
+    - Consumer prices, change from the same month of the previous year (%): M.RCH_A.TOTAL.DE in prc_hicp_minr
+    - Unemployment rate (seasonally adjusted, monthly, %): M.SA.TOTAL.PC_ACT.T.DE in une_rt_m
+    - Minimum wage (monthly, euro): S.EUR.DE in earn_mw_cur
+    - General government debt as a percentage of GDP (%): A.PC_GDP.S13.GD.DE in gov_10dd_edpt1
+
+    In regional statistics, geo_code is a code of the NUTS regional classification (DE is the country, DE1 is NUTS 1, DE11 is NUTS 2, and DE111 is NUTS 3):
+
+    - Population change, births, and deaths (NUTS 3): demo_r_gind3
+    - Population density (NUTS 3): demo_r_d3dens
+    - Employment (by industry, NUTS 3): nama_10r_3empers
+    - Life expectancy (by sex and age, NUTS 2): demo_r_mlifexp
+    - Population by educational attainment level (NUTS 2): edat_lfse_04
+
+    Datasets whose code starts with hlth_ehis cover alcohol consumption, smoking, physical activity, diet, body weight, and more from the European Health Interview Survey (EHIS). The survey covers only 2008, 2014, and 2019, and holds percentages by country with breakdowns such as educational attainment and income.
+
+    Notes for reading the data:
+
+    - Countries other than EU, EFTA, and EU candidate countries, such as the United Kingdom, the United States, and Japan, are not included. This is because Eurostat does not permit commercial reuse of their data. EU and euro area aggregates have a separate code for each set of member countries at the time (EU27_2020, EA21, and so on)
+    - Periods without a value have no row
+    - Quarterly GDP (namq_10_gdp) includes only the main expenditure items, seasonally adjusted. Monthly consumer prices (prc_hicp_minr) include only the main item categories and the main special aggregates
 primary_key: [dataset_code, series_key, time_period]
 sources: [database]
 columns:
   - name: dataset_code
-    title: 統計コード
-    description: datasets の dataset_code と同じ
+    title:
+      ja: 統計コード
+      en: Dataset code
+    description:
+      ja: datasets の dataset_code と同じ
+      en: Same as dataset_code in datasets
     dimension: categorical
   - name: series_key
-    title: 系列キー
-    description: series の series_key と同じ
+    title:
+      ja: 系列キー
+      en: Series key
+    description:
+      ja: series の series_key と同じ
+      en: Same as series_key in series
   - name: geo_code
-    title: 国・地域コード
-    description: series の geo_code と同じ
+    title:
+      ja: 国・地域コード
+      en: Country or region code
+    description:
+      ja: series の geo_code と同じ
+      en: Same as geo_code in series
     dimension: categorical
   - name: iso2_code
-    title: 国コード（2 文字）
-    description: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+    title:
+      ja: 国コード（2 文字）
+      en: Country code (2 letters)
+    description:
+      ja: ISO 3166-1 alpha-2 の 2 文字コード。ギリシャは GR。EU・ユーロ圏などの合計、フランス本土（FX）、国の中の地域の行は空
+      en: ISO 3166-1 alpha-2 two-letter code. Greece is GR. Empty for aggregates such as the EU and the euro area, for metropolitan France (FX), and for rows of regions within a country
     dimension: categorical
     entity: country
   - name: time_period
-    title: 時期
-    description: 年は 2025、半年は 2026-S1、四半期は 2026-Q3、月は 2026-11 の形
+    title:
+      ja: 時期
+      en: Time period
+    description:
+      ja: 年は 2025、半年は 2026-S1、四半期は 2026-Q3、月は 2026-11 の形
+      en: Years are in the form 2025, half-years 2026-S1, quarters 2026-Q3, and months 2026-11
   - name: year
-    title: 年
-    description: time_period の年
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: time_period の年
+      en: Year of time_period
   - name: value
-    title: 値
-    description: Eurostat が公表した値。単位は系列の unit（通貨は currency）のコードで決まる
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: Eurostat が公表した値。単位は系列の unit（通貨は currency）のコードで決まる
+      en: Value published by Eurostat. The unit is determined by the code in unit (currency for currencies) of the series
   - name: flag
-    title: 注記
-    description: Eurostat が値に付けた記号。b は系列の断絶、e は推計、p は暫定、u は信頼性が低い、d は定義が違う、n は有意でない。bu のように重なることがある。注記が無ければ空
+    title:
+      ja: 注記
+      en: Flag
+    description:
+      ja: Eurostat が値に付けた記号。b は系列の断絶、e は推計、p は暫定、u は信頼性が低い、d は定義が違う、n は有意でない。bu のように重なることがある。注記が無ければ空
+      en: Symbol that Eurostat attaches to a value. b is a break in time series, e is estimated, p is provisional, u is low reliability, d is definition differs, and n is not significant. Flags can be combined, as in bu. Empty if there is no flag
     dimension: categorical
   - name: source_url
-    title: 出典 URL
-    description: Eurostat のデータブラウザーの、この統計のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: Eurostat のデータブラウザーの、この統計のページ
+      en: Page of this dataset in the Eurostat Data Browser
