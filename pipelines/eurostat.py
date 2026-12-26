@@ -81,6 +81,8 @@ DATASETS = {
     # 財政
     "gov_10dd_edpt1": "all",
     "gov_10a_main": "all",
+    # 目的別（COFOG）の支出は、一般政府の支出の合計を、金額・GDP 比・支出に占める割合で取得する
+    "gov_10a_exp": "A.MIO_EUR+MIO_NAC+PC_GDP+PC_TOT.S13..TE.",
     # 所得・貧困・教育・保健・治安
     "ilc_li02": "all",
     "ilc_di12": "all",
