@@ -5,8 +5,12 @@ title:
 description:
   ja: |-
     統計の中の系列です。1 行が 1 系列で、統計の次元（単位・性別・年齢・国など）のコードの組み合わせが 1 つ決まったものです。name を見て系列を選び、dataset_code と series_key で observations と結合して値を読みます。
+
+    Eurostat が値を 1 つも公表していない系列もあります。欧州健康調査（hlth_ehis）に多く、observations に行がありません。
   en: |-
     The series within each dataset. One row is one series, which is one fixed combination of codes of the dimensions of the dataset (unit, sex, age, country, and so on). Choose a series by looking at name, then join with observations on dataset_code and series_key to read the values.
+
+    Some series have no published value at all, mostly in the European Health Interview Survey (hlth_ehis). They have no row in observations.
 primary_key: [dataset_code, series_key]
 sources: [database]
 columns:
