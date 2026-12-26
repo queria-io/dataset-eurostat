@@ -40,6 +40,9 @@ columns:
     title:
       ja: 系列の数
       en: Number of series
+    description:
+      ja: 値が 1 つも無い系列を含む
+      en: Includes series without any value
   - name: source_url
     title:
       ja: 出典 URL
