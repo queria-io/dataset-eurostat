@@ -13,20 +13,36 @@ description:
 
     The source is Eurostat. Queria harmonizes the formats, which differ from one Eurostat dataset to another, and narrows down the countries and series that are included. Eurostat is not responsible for the processed results.
 topics:
-  - Eurostat
-  - 欧州統計
-  - EU
-  - ヨーロッパ
-  - 国際比較
-  - 人口
-  - GDP
-  - 消費者物価
-  - HICP
-  - 失業率
-  - 最低賃金
-  - 財政
-  - エネルギー価格
-  - NUTS
+  ja:
+    - Eurostat
+    - 欧州統計
+    - EU
+    - ヨーロッパ
+    - 国際比較
+    - 人口
+    - GDP
+    - 消費者物価
+    - HICP
+    - 失業率
+    - 最低賃金
+    - 財政
+    - エネルギー価格
+    - NUTS
+  en:
+    - Eurostat
+    - European statistics
+    - EU
+    - Europe
+    - international comparison
+    - population
+    - GDP
+    - consumer prices
+    - HICP
+    - unemployment rate
+    - minimum wage
+    - public finance
+    - energy prices
+    - NUTS
 language: ja
 spatial_coverage: [EU, IS, LI, "NO", CH, AL, BA, GE, MD, ME, MK, RS, TR, UA]
 
